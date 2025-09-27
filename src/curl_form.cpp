@@ -194,12 +194,12 @@ void curl_form::copy_ptr(struct curl_httppost **ptr, const struct curl_httppost 
     }
     if (old_ptr->contenttype) {
         // Copy content type
-        this->is_null((*ptr)->contenttype = (char *)malloc(strlen(old_ptr->contenttype)*sizeof(char)));
+        this->is_null((*ptr)->contenttype = (char *)malloc((strlen(old_ptr->contenttype)+1)*sizeof(char)));
         strcpy((*ptr)->contenttype,old_ptr->contenttype);
     }
     if (old_ptr->showfilename) {
         // Copy file name
-        this->is_null((*ptr)->showfilename = (char *)malloc(strlen(old_ptr->showfilename)*sizeof(char)));
+        this->is_null((*ptr)->showfilename = (char *)malloc((strlen(old_ptr->showfilename)+1)*sizeof(char)));
         strcpy((*ptr)->showfilename,old_ptr->showfilename);
     }
     // Copy flags
